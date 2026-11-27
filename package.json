@@ -1,0 +1,20 @@
+{
+  "name": "musica-api",
+  "version": "1.0.0",
+  "description": "API REST de música (artistas, álbumes y canciones) con Node.js, Express, MySQL y JWT.",
+  "main": "scr/server.js",
+  "scripts": {
+    "start": "node scr/server.js",
+    "dev": "node --watch scr/server.js"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.24.6"
+  }
+}
