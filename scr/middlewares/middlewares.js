@@ -1,10 +1,25 @@
 import jwt from "jsonwebtoken";
 
-export function soloAdmin(req, res, next) {
-    if (req.usuario?.rol !== "admin") {
-        return res.status(403).json({ error: "Solo el admin puede hacer esto" });
+import { db } from "../db.js";   // arriba del archivo (ajusta la ruta si tu db.js está en otro lado)
+
+export async function soloAdmin(req, res, next) {
+    try {
+        const [filas] = await db.query(
+            "SELECT rol FROM usuarios WHERE id = ?",
+            [req.usuario.id]
+        );
+
+        if (filas.length === 0) {
+            return res.status(401).json({ error: "El usuario ya no existe" });
+        }
+        if (filas[0].rol !== "admin") {
+            return res.status(403).json({ error: "Solo el admin puede hacer esto" });
+        }
+        next();
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Error al verificar el rol" });
     }
-    next();
 }
 export function verificarToken (req, res, next){
     const header = req.headers.authorization ?? "";
